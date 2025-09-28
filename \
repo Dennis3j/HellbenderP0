@@ -1,0 +1,95 @@
+// --------------------------------------------------------------------
+//
+// main.cpp
+//
+// Base file for input and memory storage for P0.
+//
+// CS5130 Advanced Algorithms
+//
+//
+// ---------------------------------------------------------------------
+
+
+
+#include "defs.h"
+
+int main(int argc, char ** argv) 
+{
+  if (argc != 2)
+    fatal("Usage:\n\n   P0 inputFileName  (input file contains a list of numbers)\n\n");
+
+  timer t;
+  t.start("Timer started.");
+
+  char *inputFileName = argv[1];  
+  FILE *inputFile;
+  char tempStrng [STRING_LENGTH]; // string for temporary storage
+  float *numbers; // will point to array holding input numbers
+  int numCount = 0; // cardinality of input numbers
+  
+  if (!QUIET) {
+    std::cout << "\nCommand line arguments: \n\t";
+    for (int i = 0; i < argc; i++)
+      std::cout << argv[i] << " ";
+    std::cout << "\n\n";
+    std::cout << "Input will be read from '" << inputFileName << "'.\n";
+    std::cout << "Numbers will be optimally clustered using 2-medians.\n";
+    std::cout << "Cardinality of the cluster containing the smallest value will be output to screen.\n" << std::endl;
+  }
+    
+  // open and read through input file to determine number of input values
+  if ((inputFile = fopen(inputFileName, "r")) == NULL)
+    fatal("Unable to open input file.");
+   
+  while (!feof(inputFile)) {  
+    fscanf(inputFile, "%s", tempStrng); 
+    if (!feof(inputFile))
+      numCount++;
+  }  
+  
+  if (!QUIET)
+    std::cout << numCount << " values in input file.\n";
+    
+  // allocate memory for numbers array
+  if ((numbers = new float[numCount]) == NULL)
+    fatal("memory not allocated");
+    
+  // rewind to beginning of input file and read in numbers and store in numbers array
+  rewind(inputFile);
+
+  for (int i = 0; i < numCount; i++) {  
+    fscanf(inputFile, "%s", tempStrng);
+    numbers[i] = atof(tempStrng); // convert string to float and store in array    
+  }
+    
+  fclose(inputFile);
+  
+  if (VERBOSE) {
+    std::cout << "\nValues given in input file:\n";
+    for (int i = 0; i < numCount; i++)
+      std::cout << numbers[i] << "\n";
+    std::cout << "\n\n";
+  }
+  
+  
+  // *** write your code here *** //
+  
+  t.stop("\nTimer stopped.");
+  double compTime;
+  compTime = t.timeVal();
+  
+  int seconds = 0;
+  int min = 0;
+  int hour = 0;
+  
+  seconds = (int)compTime % 60;
+  min = (int)compTime / 60;
+  hour = min / 60;
+  min = min % 60;
+  
+  if (!QUIET)
+    std::cout << hour << " hours, " << min << " minutes, " << seconds << " seconds.\n" << std::endl;
+
+  return 0;
+}
+
