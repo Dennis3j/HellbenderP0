@@ -1,4 +1,4 @@
-##pseudocode
+## pseudocode
 TWO-MEDIANS(X)
     if length(X) < 2
         error "need at least two numbers"
