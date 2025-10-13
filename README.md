@@ -1,4 +1,5 @@
 ## pseudocode
+```pseudo
 TWO-MEDIANS(X)
     if length(X) < 2
         error "need at least two numbers"
@@ -27,6 +28,7 @@ TWO-MEDIANS(X)
             bestK = k
 
     return bestK
+```
 
 ## Complexity:
 Time: sort O(n log n) + cost loops O(n^2) = O(n^2)

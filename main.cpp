@@ -80,7 +80,7 @@ int main(int argc, char ** argv)
   int lowClusterCard = computeLowClusterCardinality(numbers, numCount);
 
   // print out cardinality of low cluster to screen (spec wants a single integer)
-  std::cout << "k = " << lowClusterCard << std::endl;
+  std::cout << "Cardinality = " << lowClusterCard << std::endl;
 
   // cleanup the buffer I allocated
   delete[] numbers;
