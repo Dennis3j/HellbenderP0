@@ -20,7 +20,6 @@
 
 const bool VERBOSE = 0; // set to '1' for a lot of output to screen, '0' otherwise
 const bool QUIET = 0;   // set to '1' to minimize output to screen, '0' otherwise
-const bool SHOW_SOLUTION = 1; //set to '1' to show the optimal solution, '0' otherwise
 
 const int STRING_LENGTH = 100; // number of chars allocated for each string
 const bool LOG_FILE = 0;       // set to 1 to print out logfile
